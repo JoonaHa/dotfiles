@@ -47,6 +47,10 @@ return {
 	    nmap("<leader>df", vim.diagnostic.open_float, "[D]iagnostic [F]loat")
 	    nmap("<leader>dl", vim.diagnostic.setloclist, "[D]iagnostic [L]ist")
 
+        -- Enable inlayhints before creating a nmao
+        vim.lsp.inlay_hint.enable(true, { 0 })
+        nmap('<leader>ih', function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({0}),{0}) end, "Toggle [I]nlay [H]ints")
+
 	    if client.server_capabilities.document_highlight then
 		    vim.api.nvim_create_augroup("lsp_document_highlight", { clear = true })
 		    vim.api.nvim_create_autocmd("CursorHold", {
@@ -78,11 +82,11 @@ return {
 
 	    require("user.ui-plugins").lsp_attach(client, bufnr)
 
-           if vim.bo[bufnr].filetype == "helm" then
-             vim.schedule(function()
-               vim.cmd("LspStop ++force yamlls")
-             end)
-	   end
+        if vim.bo[bufnr].filetype == "helm" then
+          vim.schedule(function()
+            vim.cmd("LspStop ++force yamlls")
+          end)
+        end
 
       end
 
@@ -128,7 +132,12 @@ return {
                     diagnostics = {
                         globals = { "vim" },
                     },
-                    workspace = { library = vim.api.nvim_get_runtime_file("", true) },
+                    codeLens = {
+                      enable = true
+                    },
+                    hint = {
+                      enable = true,
+                    },
                     -- Do not send telemetry data containing a randomized but unique identifier
                     telemetry = { enable = false },
                 },
