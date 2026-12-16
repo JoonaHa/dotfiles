@@ -26,11 +26,11 @@ return {
 
 	    nmap("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
 	    nmap("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
-	    nmap("gd", require("telescope.builtin").lsp_definitions, "[G]oto [D]efinition")
-	    nmap("gi", vim.lsp.buf.implementation, "[G]oto [I]mplementation")
-	    nmap("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
-	    nmap("gT", vim.lsp.buf.type_definition, "[G]oto [T]ype Definition")
-	    nmap("gr", require("telescope.builtin").lsp_references, "[G]oto [R]eferences")
+	    nmap("<leader>gd", require("telescope.builtin").lsp_definitions, "[G]oto [D]efinition")
+	    nmap("<leader>gi", vim.lsp.buf.implementation, "[G]oto [I]mplementation")
+	    nmap("<leader>gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+	    nmap("<leader>gT", vim.lsp.buf.type_definition, "[G]oto [T]ype Definition")
+	    nmap("<leader>gr", require("telescope.builtin").lsp_references, "[G]oto [R]eferences")
 	    nmap("<leader>ds", require("telescope.builtin").lsp_document_symbols, "[D]ocument [S]ymbols")
 	    nmap("<leader>ws", require("telescope.builtin").lsp_dynamic_workspace_symbols, "[W]orkspace [S]ymbols")
 	    -- See `:help K` for why this keymap

@@ -4,6 +4,12 @@
 "  set secure exrc
 "endif
 "
+" Disable netrw so the builtin dir.lua handles directories. lazy.nvim sources
+" $VIMRUNTIME/plugin alphabetically, so netrwPlugin.vim would load after
+" dir.lua and re-register netrw's FileExplorer autocmds. Must be set before
+" lazy.nvim loads. Use :packadd netrw to load netrw manually if needed.
+let g:loaded_netrwPlugin = 1
+
 set termguicolors
 set cursorline 
 set winblend=0
@@ -218,10 +224,7 @@ nnoremap <C-b> <C-b>zz
 nnoremap <C-f> <C-f>zz
 " System Clipboard and select all
 vnoremap <C-c> "+y
-vnoremap <C-x> "+d
-map <C-v> "+p
-map <C-s> :w<CR>
-map <C-a> ggVG
+vnoremap <C-v> "+p
 " WSL clipboard
 "if has('wsl')
 "    let s:clip = '/mnt/c/Windows/System32/clip.exe'
